@@ -138,10 +138,13 @@
   .sheet{
     position:fixed;inset-inline:0;bottom:0;z-index:60;
     background:var(--card);border-radius:20px 20px 0 0;
-    max-height:86vh;overflow:auto;transform:translateY(102%);transition:transform .25s ease;
+    max-height:86vh;display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(102%);transition:transform .25s ease;
     padding:16px 16px calc(18px + env(safe-area-inset-bottom));
   }
   .sheet.on{transform:translateY(0)}
+  #lines{overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+  .sheet-head,.totals,.fields,.sheet .btn-wa,.hint{flex:0 0 auto}
   .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
   .sheet-head h2{margin:0;font-size:1.05rem}
   .close{background:var(--bg);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;font-size:1rem;cursor:pointer;color:var(--muted)}
