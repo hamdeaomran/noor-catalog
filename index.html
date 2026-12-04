@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b4f">
+<title>بقالة النور - السويس | اطلب على واتساب</title>
+<meta name="description" content="كتالوج بقالة النور في السويس. اختار منتجاتك وابعت طلبك على واتساب في دقيقة.">
+<style>
+  :root{
+    --green:#0f6b4f;
+    --green-dark:#0b5340;
+    --green-soft:#e7f3ee;
+    --amber:#f0a92b;
+    --ink:#15201c;
+    --muted:#6b7a74;
+    --line:#e3e9e6;
+    --bg:#f6f8f7;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 2px 10px rgba(15,40,32,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Noto Kufi Arabic","Arial",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:96px;
+  }
+  img,svg{display:block;max-width:100%}
+  button{font-family:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+    color:#fff;
+    padding:18px 0 20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:56px;height:56px;flex:0 0 56px;
+    background:#fff;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+  }
+  .brand h1{font-size:1.35rem;margin:0;line-height:1.25}
+  .brand p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+  .head-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.25);
+    color:#fff;text-decoration:none;
+    padding:7px 12px;border-radius:999px;font-size:.82rem;
+  }
+  .pill b{font-weight:700}
+
+  /* ---------- search + filters ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+  .search{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 14px;box-shadow:var(--shadow);
+  }
+  .search input{
+    border:0;outline:0;flex:1;font-size:1rem;background:transparent;
+    font-family:inherit;color:var(--ink);min-width:0;
+  }
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);border-radius:999px;padding:7px 14px;
+    font-size:.88rem;cursor:pointer;white-space:nowrap;transition:.15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+
+  /* ---------- grid ---------- */
+  h2.sec{font-size:1.05rem;margin:18px 0 4px}
+  .count{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+  .grid{
+    display:grid;gap:12px;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    margin-bottom:20px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  }
+  .thumb{background:var(--green-soft);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px}
+  .thumb svg{width:100%;height:100%}
+  .card-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .p-name{font-size:.95rem;font-weight:600;margin:0;line-height:1.35;min-height:2.7em}
+  .p-cat{font-size:.75rem;color:var(--muted);margin:0}
+  .price{font-size:1.05rem;font-weight:700;color:var(--green)}
+  .price small{font-weight:500;font-size:.8rem;color:var(--muted)}
+  .card-actions{display:flex;gap:6px;margin-top:auto}
+  .btn{
+    border:0;border-radius:11px;padding:9px 10px;font-size:.86rem;
+    cursor:pointer;font-weight:600;transition:.15s;text-decoration:none;text-align:center;
+  }
+  .btn-wa{background:var(--green);color:#fff;flex:1}
+  .btn-wa:active{background:var(--green-dark)}
+  .btn-add{background:var(--green-soft);color:var(--green-dark);border:1px solid #cfe3da;width:44px;font-size:1.1rem;line-height:1;display:flex;align-items:center;justify-content:center}
+  .btn-add[data-in="1"]{background:var(--amber);border-color:var(--amber);color:#3a2600}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+
+  /* ---------- how it works ---------- */
+  .steps{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:8px 0 24px}
+  .steps h2{margin:0 0 10px;font-size:1rem}
+  .steps ol{margin:0;padding-inline-start:18px;color:#33413c;font-size:.92rem}
+  .steps li{margin-bottom:6px}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;padding:6px 0 30px}
+
+  /* ---------- cart bar ---------- */
+  .cartbar{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    background:var(--card);border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(15,40,32,.10);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .cartbar-inner{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .cart-sum{
+    flex:0 0 auto;background:var(--green-soft);border:0;border-radius:12px;
+    padding:9px 14px;cursor:pointer;color:var(--green-dark);font-size:.88rem;font-weight:600;
+    display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;
+  }
+  .cart-sum span{font-weight:400;font-size:.75rem}
+  .cartbar .btn-wa{padding:13px 10px;font-size:.98rem}
+
+  /* ---------- cart sheet ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(10,25,20,.45);z-index:50;opacity:0;pointer-events:none;transition:.2s}
+  .overlay.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;inset-inline:0;bottom:0;z-index:60;
+    background:var(--card);border-radius:20px 20px 0 0;
+    max-height:86vh;overflow:auto;transform:translateY(102%);transition:transform .25s ease;
+    padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .sheet.on{transform:translateY(0)}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .sheet-head h2{margin:0;font-size:1.05rem}
+  .close{background:var(--bg);border:1px solid var(--line);border-radius:10px;width:34px;height:34px;font-size:1rem;cursor:pointer;color:var(--muted)}
+  .line-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .line-item .li-thumb{width:46px;height:46px;flex:0 0 46px;background:var(--green-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:4px}
+  .li-name{flex:1;font-size:.9rem;line-height:1.3}
+  .li-name small{display:block;color:var(--muted);font-size:.78rem}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:1rem;cursor:pointer;color:var(--green-dark);line-height:1}
+  .qty b{min-width:16px;text-align:center;font-size:.9rem}
+  .totals{display:flex;justify-content:space-between;font-weight:700;padding:12px 0 6px;font-size:1rem}
+  .fields{display:grid;gap:8px;margin:10px 0 12px}
+  .fields input{
+    border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:.95rem;
+    font-family:inherit;background:var(--bg);color:var(--ink);width:100%;
+  }
+  .fields input:focus{outline:2px solid #bfe0d4;background:#fff}
+  .sheet .btn-wa{width:100%;padding:14px;font-size:1rem}
+  .hint{font-size:.78rem;color:var(--muted);text-align:center;margin:8px 0 0}
+
+  @media (min-width:760px){
+    .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+    .brand h1{font-size:1.7rem}
+    .logo{width:64px;height:64px;flex-basis:64px}
+    .sheet{inset-inline:auto;left:50%;transform:translate(-50%,102%);width:480px;border-radius:20px;bottom:20px}
+    .sheet.on{transform:translate(-50%,0)}
+    .cartbar .btn-wa{max-width:340px;margin-inline-start:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="شعار بقالة النور">
+          <path d="M8 24h48v6H8z" fill="#0f6b4f"/>
+          <path d="M10 30h44v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V30z" fill="#f6f8f7" stroke="#0f6b4f" stroke-width="2"/>
+          <path d="M8 24 12 12h40l4 12z" fill="#f0a92b"/>
+          <path d="M20 12v12M32 12v12M44 12v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <rect x="22" y="38" width="20" height="14" rx="2" fill="#0f6b4f"/>
+          <circle cx="32" cy="45" r="3.5" fill="#f0a92b"/>
+        </svg>
+      </div>
+      <div>
+        <h1>بقالة النور</h1>
+        <p>السويس · حي الأربعين · توصيل لحد البيت</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <a class="pill" id="headWa" href="#" rel="noopener">واتساب المحل</a>
+      <span class="pill">مفتوح من <b>٨ ص</b> لـ <b>١٢ م</b></span>
+      <span class="pill">توصيل <b>١٠ ج.م</b> داخل الحي</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b7a74" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="دوّر على منتج… (أرز، زيت، شاي)" aria-label="بحث في المنتجات" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="تصنيفات"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <h2 class="sec">المنتجات</h2>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>مفيش منتج بالاسم ده. جرّب كلمة تانية.</div>
+
+  <section class="steps">
+    <h2>إزاي تطلب؟</h2>
+    <ol>
+      <li>اختار المنتجات واضغط <b>+</b> تجمعهم في السلة.</li>
+      <li>افتح السلة، راجع الطلب، واكتب اسمك وعنوانك (اختياري).</li>
+      <li>اضغط <b>اطلب على واتساب</b>، الرسالة بتتكتب لوحدها وتبعت للمحل.</li>
+    </ol>
+  </section>
+
+  <footer>
+    بقالة النور · السويس، حي الأربعين، شارع الجيش · واتساب 0100 939 3737<br>
+    الأسعار بالجنيه المصري وممكن تتغير. الدفع كاش عند الاستلام.
+  </footer>
+</main>
+
+<div class="cartbar" id="cartbar" hidden>
+  <div class="cartbar-inner">
+    <button class="cart-sum" id="openCart">
+      <b id="barCount">0 منتج</b>
+      <span id="barTotal">0 ج.م</span>
+    </button>
+    <button class="btn btn-wa" id="quickOrder">اطلب على واتساب</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="سلة الطلب">
+  <div class="sheet-head">
+    <h2>سلة الطلب</h2>
+    <button class="close" id="closeCart" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="lines"></div>
+  <div class="totals"><span>الإجمالي</span><span id="sheetTotal">0 ج.م</span></div>
+  <div class="fields">
+    <input id="custName" type="text" placeholder="اسمك (اختياري)" autocomplete="name">
+    <input id="custAddr" type="text" placeholder="العنوان أو رقم العمارة (اختياري)" autocomplete="street-address">
+  </div>
+  <button class="btn btn-wa" id="orderAll">اطلب على واتساب</button>
+  <p class="hint">هيتفتح واتساب المحل والرسالة جاهزة، إنت بس تبعت.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SHOP = "بقالة النور";
+  var WA = "201009393737";           // رقم واتساب المحل بالصيغة الدولية
+  var DELIVERY = 10;
+
+  var ICONS = {
+    rice: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><path d="M34 30h52l6 12v56a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V42z" fill="#fff8e8" stroke="#d9c48f" stroke-width="2"/><path d="M28 42h64l-6-12H34z" fill="#f0d9a0" stroke="#d9c48f" stroke-width="2"/><rect x="40" y="56" width="40" height="26" rx="6" fill="#0f6b4f"/><path d="M48 66h24M48 74h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44 24c0-6 6-6 6-12M60 24c0-6 6-6 6-12M76 24c0-6 6-6 6-12" stroke="#c9a648" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+    oil: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="52" y="16" width="16" height="12" rx="2" fill="#0f6b4f"/><path d="M48 30h24l10 18v42a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V48z" fill="#ffe9a8" stroke="#e0b73f" stroke-width="2"/><rect x="44" y="58" width="32" height="24" rx="4" fill="#0f6b4f"/><circle cx="60" cy="70" r="6" fill="#f0a92b"/><path d="M50 44h20" stroke="#e0b73f" stroke-width="3" stroke-linecap="round"/></svg>',
+    tea: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="34" y="26" width="52" height="68" rx="6" fill="#0f6b4f"/><rect x="34" y="26" width="52" height="16" rx="6" fill="#0b5340"/><rect x="44" y="54" width="32" height="30" rx="4" fill="#f6f8f7"/><path d="M52 76c0-8 8-8 8-16 0 8 8 8 8 16a8 8 0 0 1-16 0z" fill="#f0a92b"/><path d="M40 100h40" stroke="#cfe3da" stroke-width="3" stroke-linecap="round"/></svg>',
+    sugar: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><path d="M38 34h44l8 14v44a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6V48z" fill="#ffffff" stroke="#cfe3da" stroke-width="2"/><path d="M32 48h56l-8-14H40z" fill="#eef4f1" stroke="#cfe3da" stroke-width="2"/><rect x="44" y="60" width="32" height="24" rx="5" fill="#f0a92b"/><path d="M50 68h20M50 76h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    pasta: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="40" y="22" width="40" height="76" rx="8" fill="#fff3d1" stroke="#e0c37a" stroke-width="2"/><path d="M48 34v52M56 34v52M64 34v52M72 34v52" stroke="#d9a93b" stroke-width="4" stroke-linecap="round"/><rect x="40" y="46" width="40" height="26" fill="#0f6b4f" opacity=".92"/><path d="M48 59h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    paste: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="36" y="34" width="48" height="60" rx="8" fill="#d93a2b"/><rect x="36" y="34" width="48" height="12" rx="6" fill="#b52d20"/><ellipse cx="60" cy="68" rx="16" ry="14" fill="#fff"/><circle cx="60" cy="68" r="9" fill="#e04a34"/><path d="M60 60c-4 3-4 9 0 12 4-3 4-9 0-12z" fill="#0f6b4f"/><path d="M44 26h32" stroke="#cfe3da" stroke-width="3" stroke-linecap="round"/></svg>',
+    water: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#2f7fd1"/><path d="M50 26h20l8 14v50a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V40z" fill="#dff0fb" stroke="#9dc9ea" stroke-width="2"/><rect x="46" y="52" width="28" height="26" rx="4" fill="#2f7fd1"/><path d="M50 64h20M50 72h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    juice: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><path d="M42 26h36v72a4 4 0 0 1-4 4H46a4 4 0 0 1-4-4z" fill="#ffd66b" stroke="#e0ac2b" stroke-width="2"/><path d="M42 26 78 20v10l-36 6z" fill="#f0a92b"/><circle cx="60" cy="66" r="13" fill="#f08a2b"/><path d="M60 56c-5 4-5 12 0 16 5-4 5-12 0-16z" fill="#fff3d1"/><path d="M48 40h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    soap: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="54" y="18" width="14" height="10" rx="2" fill="#2f7fd1"/><path d="M46 28h30l8 16v44a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V44z" fill="#cfe9fb" stroke="#9dc9ea" stroke-width="2"/><rect x="44" y="56" width="34" height="24" rx="5" fill="#2f7fd1"/><circle cx="56" cy="68" r="4" fill="#fff"/><circle cx="66" cy="68" r="3" fill="#fff"/><circle cx="88" cy="40" r="7" fill="#fff" stroke="#9dc9ea" stroke-width="2"/><circle cx="30" cy="46" r="5" fill="#fff" stroke="#9dc9ea" stroke-width="2"/></svg>',
+    powder: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="34" y="30" width="52" height="64" rx="6" fill="#eaf2ff" stroke="#a9bde0" stroke-width="2"/><rect x="34" y="30" width="52" height="14" rx="6" fill="#4a6bb5"/><circle cx="60" cy="66" r="16" fill="#4a6bb5"/><path d="M52 66c0-6 8-6 8-12 0 6 8 6 8 12a8 8 0 0 1-16 0z" fill="#fff"/><path d="M44 24h32" stroke="#cfe3da" stroke-width="3" stroke-linecap="round"/></svg>',
+    sponge: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="26" y="46" width="68" height="30" rx="8" fill="#f0a92b"/><rect x="26" y="46" width="68" height="12" rx="6" fill="#2f8f6b"/><circle cx="44" cy="66" r="3" fill="#fff"/><circle cx="60" cy="68" r="3" fill="#fff"/><circle cx="76" cy="66" r="3" fill="#fff"/><rect x="38" y="34" width="44" height="10" rx="5" fill="#0f6b4f"/><circle cx="92" cy="40" r="6" fill="#fff" stroke="#9dc9ea" stroke-width="2"/></svg>',
+    mop: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="57" y="18" width="6" height="58" rx="3" fill="#b98a4a"/><rect x="52" y="14" width="16" height="10" rx="4" fill="#0f6b4f"/><path d="M40 76h40l-4 18a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5z" fill="#9dc9ea"/><path d="M46 84h28M48 92h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
+  };
+
+  var PRODUCTS = [
+    {id:"p1",  name:"أرز مصري فاخر ١ كجم",       price:38,  cat:"بقالة",        img:"rice"},
+    {id:"p2",  name:"زيت عباد الشمس ١ لتر",        price:72,  cat:"بقالة",        img:"oil"},
+    {id:"p3",  name:"شاي كشري ٢٥٠ جم",            price:45,  cat:"مشروبات",      img:"tea"},
+    {id:"p4",  name:"سكر أبيض ١ كجم",              price:33,  cat:"بقالة",        img:"sugar"},
+    {id:"p5",  name:"مكرونة إسباجتي ٤٠٠ جم",       price:18,  cat:"بقالة",        img:"pasta"},
+    {id:"p6",  name:"صلصة طماطم ٣٢٠ جم",           price:22,  cat:"بقالة",        img:"paste"},
+    {id:"p7",  name:"مياه معدنية ١.٥ لتر",         price:7,   cat:"مشروبات",      img:"water"},
+    {id:"p8",  name:"عصير مانجو ١ لتر",            price:25,  cat:"مشروبات",      img:"juice"},
+    {id:"p9",  name:"سائل غسيل أطباق ١ لتر",       price:55,  cat:"منظفات",       img:"soap"},
+    {id:"p10", name:"مسحوق غسيل ٣ كجم",            price:145, cat:"منظفات",       img:"powder"},
+    {id:"p11", name:"ليفة أطباق (٣ قطع)",          price:15,  cat:"أدوات منزلية", img:"sponge"},
+    {id:"p12", name:"ممسحة أرضية",                 price:90,  cat:"أدوات منزلية", img:"mop"}
+  ];
+
+  var CATS = ["الكل", "بقالة", "مشروبات", "منظفات", "أدوات منزلية"];
+  var cart = load("noor_cart", {});
+  var cust = load("noor_cust", {name:"", addr:""});
+  var activeCat = "الكل";
+  var query = "";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var grid = $("grid"), chips = $("chips"), countEl = $("count"), emptyEl = $("empty");
+  var cartbar = $("cartbar"), sheet = $("sheet"), overlay = $("overlay");
+
+  function load(k, def){
+    try{ var v = JSON.parse(localStorage.getItem(k)); return v || def; }catch(e){ return def; }
+  }
+  function save(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  }
+  function money(n){ return n + " ج.م"; }
+  function byId(id){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
+    return null;
+  }
+  function inCart(id){ return (cart[id]||0) > 0; }
+  function totalItems(){
+    var n=0; for(var k in cart){ n += cart[k]; } return n;
+  }
+  function totalPrice(){
+    var t=0; for(var k in cart){ var p=byId(k); if(p) t += p.price*cart[k]; } return t;
+  }
+
+  /* ---------- render ---------- */
+  function renderChips(){
+    chips.innerHTML = "";
+    CATS.forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.textContent = c;
+      b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+      b.addEventListener("click", function(){ activeCat = c; renderChips(); renderGrid(); });
+      chips.appendChild(b);
+    });
+  }
+
+  function matches(p){
+    if(activeCat !== "الكل" && p.cat !== activeCat) return false;
+    if(query && p.name.indexOf(query) === -1) return false;
+    return true;
+  }
+
+  function renderGrid(){
+    var list = PRODUCTS.filter(matches);
+    grid.innerHTML = "";
+    list.forEach(function(p){
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="thumb">' + ICONS[p.img] + '</div>' +
+        '<div class="card-body">' +
+          '<p class="p-cat">' + p.cat + '</p>' +
+          '<h3 class="p-name">' + p.name + '</h3>' +
+          '<div class="price">' + money(p.price) + '</div>' +
+          '<div class="card-actions">' +
+            '<a class="btn btn-wa" href="' + oneProductLink(p) + '" target="_blank" rel="noopener">اطلب</a>' +
+            '<button class="btn btn-add" type="button" data-add="' + p.id + '" data-in="' + (inCart(p.id)?1:0) + '" aria-label="ضيف ' + p.name + ' للسلة">' + (inCart(p.id) ? "✓" : "+") + '</button>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    countEl.textContent = list.length + " منتج" + (activeCat !== "الكل" ? " في " + activeCat : "");
+    emptyEl.hidden = list.length > 0;
+  }
+
+  /* ---------- links ---------- */
+  function waLink(text){
+    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+  }
+  function oneProductLink(p){
+    return waLink("أهلاً " + SHOP + "، عايز أطلب:\n" + p.name + "\nالسعر: " + money(p.price));
+  }
+  function cartMessage(){
+    var lines = ["طلب جديد من " + SHOP + ":"];
+    var n = 0, t = 0;
+    PRODUCTS.forEach(function(p){
+      var q = cart[p.id] || 0;
+      if(!q) return;
+      n += 1;
+      t += p.price * q;
+      lines.push(n + ". " + p.name + " × " + q + " = " + money(p.price * q));
+    });
+    if(n === 0) return "أهلاً " + SHOP + "، عايز أستفسر عن المتاح عندكم.";
+    lines.push("");
+    lines.push("الإجمالي: " + money(t));
+    if(cust.name) lines.push("الاسم: " + cust.name);
+    if(cust.addr) lines.push("العنوان: " + cust.addr);
+    lines.push("(التوصيل داخل الحي " + money(DELIVERY) + ")");
+    return lines.join("\n");
+  }
+
+  /* ---------- cart ---------- */
+  function syncCart(){
+    var n = totalItems(), t = totalPrice();
+    cartbar.hidden = n === 0;
+    $("barCount").textContent = n === 1 ? "منتج واحد" : n + " منتجات";
+    $("barTotal").textContent = money(t);
+    $("sheetTotal").textContent = money(t);
+    renderLines();
+    renderGrid();
+    save("noor_cart", cart);
+  }
+
+  function renderLines(){
+    var box = $("lines");
+    box.innerHTML = "";
+    var any = false;
+    PRODUCTS.forEach(function(p){
+      var q = cart[p.id] || 0;
+      if(!q) return;
+      any = true;
+      var row = document.createElement("div");
+      row.className = "line-item";
+      row.innerHTML =
+        '<div class="li-thumb">' + ICONS[p.img] + '</div>' +
+        '<div class="li-name">' + p.name + '<small>' + money(p.price) + ' × ' + q + ' = ' + money(p.price*q) + '</small></div>' +
+        '<div class="qty">' +
+          '<button type="button" data-dec="' + p.id + '" aria-label="قلل">−</button>' +
+          '<b>' + q + '</b>' +
+          '<button type="button" data-inc="' + p.id + '" aria-label="زود">+</button>' +
+        '</div>';
+      box.appendChild(row);
+    });
+    if(!any){
+      box.innerHTML = '<p class="empty" style="padding:18px 0">السلة فاضية. اضغط + جنب أي منتج.</p>';
+    }
+  }
+
+  function add(id){
+    cart[id] = (cart[id] || 0) + 1;
+    syncCart();
+  }
+  function dec(id){
+    if(!cart[id]) return;
+    cart[id] -= 1;
+    if(cart[id] <= 0) delete cart[id];
+    syncCart();
+  }
+
+  function openSheet(){
+    sheet.classList.add("on");
+    overlay.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){
+    sheet.classList.remove("on");
+    overlay.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+
+  /* ---------- events ---------- */
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest("[data-add]");
+    if(!b) return;
+    add(b.getAttribute("data-add"));
+  });
+  $("lines").addEventListener("click", function(e){
+    var inc = e.target.closest("[data-inc]");
+    var dec_ = e.target.closest("[data-dec]");
+    if(inc) add(inc.getAttribute("data-inc"));
+    if(dec_) dec(dec_.getAttribute("data-dec"));
+  });
+  $("q").addEventListener("input", function(e){
+    query = e.target.value.trim();
+    renderGrid();
+  });
+  $("openCart").addEventListener("click", openSheet);
+  $("closeCart").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+
+  $("custName").addEventListener("input", function(e){ cust.name = e.target.value.trim(); save("noor_cust", cust); });
+  $("custAddr").addEventListener("input", function(e){ cust.addr = e.target.value.trim(); save("noor_cust", cust); });
+
+  function goOrder(){
+    if(totalItems() === 0){ openSheet(); return; }
+    window.open(cartMessage() && waLink(cartMessage()), "_blank", "noopener");
+  }
+  $("quickOrder").addEventListener("click", goOrder);
+  $("orderAll").addEventListener("click", function(){
+    if(totalItems() === 0){ return; }
+    window.open(waLink(cartMessage()), "_blank", "noopener");
+  });
+  $("headWa").href = waLink("أهلاً " + SHOP + "، عندي استفسار عن المنتجات المتاحة.");
+
+  /* ---------- init ---------- */
+  $("custName").value = cust.name || "";
+  $("custAddr").value = cust.addr || "";
+  renderChips();
+  renderGrid();
+  syncCart();
+})();
+</script>
+</body>
+</html>
