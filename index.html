@@ -168,7 +168,8 @@
     .logo{width:64px;height:64px;flex-basis:64px}
     .sheet{inset-inline:auto;left:50%;transform:translate(-50%,102%);width:480px;border-radius:20px;bottom:20px}
     .sheet.on{transform:translate(-50%,0)}
-    .cartbar .btn-wa{max-width:340px;margin-inline-start:auto}
+    .cartbar-inner{justify-content:flex-start}
+    .cartbar .btn-wa{max-width:360px;padding:13px 28px}
   }
 </style>
 </head>
@@ -233,7 +234,7 @@
 
 <div class="cartbar" id="cartbar" hidden>
   <div class="cartbar-inner">
-    <button class="cart-sum" id="openCart">
+    <button class="cart-sum" id="openCart" aria-label="افتح سلة الطلب">
       <b id="barCount">0 منتج</b>
       <span id="barTotal">0 ج.م</span>
     </button>
