@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بقالة النور">
 <title>بقالة النور - السويس | اطلب على واتساب</title>
 <meta name="description" content="كتالوج بقالة النور في السويس. اختار منتجاتك وابعت طلبك على واتساب في دقيقة.">
 <style>
@@ -49,6 +55,17 @@
   }
   .brand h1{font-size:1.35rem;margin:0;line-height:1.25}
   .brand p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+  .demo{display:inline-block;margin-top:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:.72rem;padding:2px 10px;border-radius:999px}
+
+  /* ---------- install strip ---------- */
+  .installbar{background:#fdf6e6;border-bottom:1px solid #f0e3c4}
+  .installbar .wrap{display:flex;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+  .installbar p{margin:0;font-size:.82rem;color:#6b5a2c;line-height:1.45;flex:1}
+  .installbar b{color:#3f3312}
+  .installbar button{
+    flex:0 0 auto;border:0;background:var(--green);color:#fff;font-weight:600;
+    font-size:.82rem;padding:8px 14px;border-radius:10px;cursor:pointer;
+  }
   .head-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   .pill{
     display:inline-flex;align-items:center;gap:6px;
@@ -194,6 +211,7 @@
       <div>
         <h1>بقالة النور</h1>
         <p>السويس · حي الأربعين · توصيل لحد البيت</p>
+        <span class="demo">نموذج تجريبي</span>
       </div>
     </div>
     <div class="head-actions">
@@ -203,6 +221,13 @@
     </div>
   </div>
 </header>
+
+<div class="installbar" id="installBar">
+  <div class="wrap">
+    <p><b>ثبّتها على شاشتك:</b> من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».</p>
+    <button type="button" id="installBtn" hidden>ثبّتها</button>
+  </div>
+</div>
 
 <div class="toolbar">
   <div class="wrap">
@@ -230,8 +255,8 @@
   </section>
 
   <footer>
-    بقالة النور · السويس، حي الأربعين، شارع الجيش · واتساب 0100 939 3737<br>
-    الأسعار بالجنيه المصري وممكن تتغير. الدفع كاش عند الاستلام.
+    بقالة النور · السويس، حي الأربعين · صفحة نموذج تجريبي للعرض، الاسم والمنتجات والأسعار وأرقام التواصل تجريبية.<br>
+    الأسعار بالجنيه المصري. الدفع كاش عند الاستلام.
   </footer>
 </main>
 
@@ -266,7 +291,7 @@
   "use strict";
 
   var SHOP = "بقالة النور";
-  var WA = "201009393737";           // رقم واتساب المحل بالصيغة الدولية
+  var WA = "201000000000";           // رقم تجريبي للعرض (مش رقم حقيقي)
   var DELIVERY = 10;
 
   var ICONS = {
@@ -497,6 +522,29 @@
   renderChips();
   renderGrid();
   syncCart();
+  /* ---------- PWA ---------- */
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  var installBar = $("installBar"), installBtn = $("installBtn");
+  var deferredPrompt = null;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if(standalone) installBar.hidden = true;
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.hidden = false;
+  });
+  installBtn.addEventListener("click", function(){
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; installBtn.hidden = true; });
+  });
+  window.addEventListener("appinstalled", function(){ installBar.hidden = true; });
 })();
 </script>
 </body>
