@@ -110,6 +110,8 @@
   }
   .thumb{background:var(--green-soft);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px}
   .thumb svg{width:100%;height:100%}
+  .thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+  .letter{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;border-radius:10px}
   .card-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
   .p-name{font-size:.95rem;font-weight:600;margin:0;line-height:1.35;min-height:2.7em}
   .p-cat{font-size:.75rem;color:var(--muted);margin:0}
@@ -131,6 +133,11 @@
   .steps h2{margin:0 0 10px;font-size:1rem}
   .steps ol{margin:0;padding-inline-start:18px;color:#33413c;font-size:.92rem}
   .steps li{margin-bottom:6px}
+  .sheetline{text-align:center;margin:-8px 0 22px}
+  .sheetline a{
+    display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:.85rem;color:var(--green-dark);text-decoration:none;font-weight:600;
+  }
   footer{color:var(--muted);font-size:.82rem;text-align:center;padding:6px 0 30px}
 
   /* ---------- cart bar ---------- */
@@ -182,12 +189,29 @@
   .sheet .btn-wa{width:100%;padding:14px;font-size:1rem}
   .hint{font-size:.78rem;color:var(--muted);text-align:center;margin:8px 0 0}
 
+  /* ---------- معاينة الطلب (النموذج التجريبي) ---------- */
+  .preview{
+    position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--card);
+    border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(102%);transition:transform .25s ease;max-height:86vh;
+    display:flex;flex-direction:column;
+  }
+  .preview.on{transform:translateY(0)}
+  #previewText{
+    margin:0 0 10px;white-space:pre-wrap;font-family:inherit;font-size:.92rem;line-height:1.7;
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;
+    overflow:auto;flex:1 1 auto;min-height:0;
+  }
+  .preview-note{font-size:.82rem;color:var(--muted);text-align:center;margin:4px 0 12px}
+
   @media (min-width:760px){
     .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
     .brand h1{font-size:1.7rem}
     .logo{width:64px;height:64px;flex-basis:64px}
     .sheet{inset-inline:auto;left:50%;transform:translate(-50%,102%);width:480px;border-radius:20px;bottom:20px}
     .sheet.on{transform:translate(-50%,0)}
+    .preview{inset-inline:auto;left:50%;transform:translate(-50%,102%);width:440px;bottom:20px;border-radius:20px}
+    .preview.on{transform:translate(-50%,0)}
     .cartbar-inner{justify-content:flex-start}
     .cartbar .btn-wa{max-width:360px;padding:13px 28px}
   }
@@ -250,9 +274,11 @@
     <ol>
       <li>اختار المنتجات واضغط <b>+</b> تجمعهم في السلة.</li>
       <li>افتح السلة، راجع الطلب، واكتب اسمك وعنوانك (اختياري).</li>
-      <li>اضغط <b>اطلب على واتساب</b>، الرسالة بتتكتب لوحدها وتبعت للمحل.</li>
+      <li>اضغط <b>اطلب على واتساب</b>، وتشوف الرسالة اللي هتوصل للمحل.</li>
     </ol>
   </section>
+
+  <p class="sheetline" id="sheetLine" hidden><a id="sheetLink" href="#" target="_blank" rel="noopener">عدّل منتجاتك من Google Sheet</a></p>
 
   <footer>
     بقالة النور · السويس، حي الأربعين · صفحة نموذج تجريبي للعرض، الاسم والمنتجات والأسعار وأرقام التواصل تجريبية.<br>
@@ -283,7 +309,18 @@
     <input id="custAddr" type="text" placeholder="العنوان أو رقم العمارة (اختياري)" autocomplete="street-address">
   </div>
   <button class="btn btn-wa" id="orderAll">اطلب على واتساب</button>
-  <p class="hint">هيتفتح واتساب المحل والرسالة جاهزة، إنت بس تبعت.</p>
+  <p class="hint" id="orderHint">هيتفتح واتساب المحل والرسالة جاهزة، إنت بس تبعت.</p>
+</div>
+
+<div class="overlay" id="previewOverlay"></div>
+<div class="preview" id="preview" role="dialog" aria-modal="true" aria-label="معاينة الطلب">
+  <div class="sheet-head">
+    <h2>معاينة الطلب</h2>
+    <button class="close" id="closePreview" aria-label="إغلاق">✕</button>
+  </div>
+  <pre id="previewText"></pre>
+  <p class="preview-note">كده الطلب بيوصل لصاحب المحل على واتساب.</p>
+  <button class="btn btn-wa" id="closePreview2" type="button">تمام</button>
 </div>
 
 <script>
@@ -291,8 +328,11 @@
   "use strict";
 
   var SHOP = "بقالة النور";
-  var WA = "201000000000";           // رقم تجريبي للعرض (مش رقم حقيقي)
+  var DEMO = true;                   // النموذج التجريبي: مفيش رقم واتساب حقيقي، الطلب بيتعرض معاينة بس
+  var WA = "";                      // في نسخة العميل: رقمه بالصيغة الدولية (مثال 201234567890)
   var DELIVERY = 10;
+  var SHEET_CSV = "";                // رابط CSV منشور من Google Sheet (فاضي = المنتجات المكتوبة تحت)
+  var SHEET_EDIT = "";               // رابط الشيت نفسه (يفتح عند العميل ويقدر يعمل نسخة)
 
   var ICONS = {
     rice: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><path d="M34 30h52l6 12v56a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V42z" fill="#fff8e8" stroke="#d9c48f" stroke-width="2"/><path d="M28 42h64l-6-12H34z" fill="#f0d9a0" stroke="#d9c48f" stroke-width="2"/><rect x="40" y="56" width="40" height="26" rx="6" fill="#0f6b4f"/><path d="M48 66h24M48 74h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44 24c0-6 6-6 6-12M60 24c0-6 6-6 6-12M76 24c0-6 6-6 6-12" stroke="#c9a648" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
@@ -309,7 +349,7 @@
     mop: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><rect x="57" y="18" width="6" height="58" rx="3" fill="#b98a4a"/><rect x="52" y="14" width="16" height="10" rx="4" fill="#0f6b4f"/><path d="M40 76h40l-4 18a6 6 0 0 1-6 5H50a6 6 0 0 1-6-5z" fill="#9dc9ea"/><path d="M46 84h28M48 92h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
   };
 
-  var PRODUCTS = [
+  var DEFAULT_PRODUCTS = [
     {id:"p1",  name:"أرز مصري فاخر ١ كجم",       price:38,  cat:"بقالة",        img:"rice"},
     {id:"p2",  name:"زيت عباد الشمس ١ لتر",        price:72,  cat:"بقالة",        img:"oil"},
     {id:"p3",  name:"شاي كشري ٢٥٠ جم",            price:45,  cat:"مشروبات",      img:"tea"},
@@ -324,6 +364,7 @@
     {id:"p12", name:"ممسحة أرضية",                 price:90,  cat:"أدوات منزلية", img:"mop"}
   ];
 
+  var PRODUCTS = DEFAULT_PRODUCTS.slice();
   var CATS = ["الكل", "بقالة", "مشروبات", "منظفات", "أدوات منزلية"];
   var cart = load("noor_cart", {});
   var cust = load("noor_cust", {name:"", addr:""});
@@ -341,6 +382,62 @@
     try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
   }
   function money(n){ return n + " ج.م"; }
+
+  /* ---------- المنتجات من Google Sheet ---------- */
+  var AV = [["#e7f3ee","#0f6b4f"],["#fdf0d9","#8a5b00"],["#e6eefb","#1e4c8a"],["#fbe7e7","#a3262b"],["#efe8fb","#4b2e83"]];
+
+  function parseCSV(text){
+    var rows = [], row = [], field = "", inQ = false, i, ch;
+    text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    for(i = 0; i < text.length; i++){
+      ch = text[i];
+      if(inQ){
+        if(ch === '"'){
+          if(text[i+1] === '"'){ field += '"'; i++; } else { inQ = false; }
+        } else { field += ch; }
+      } else if(ch === '"'){ inQ = true; }
+      else if(ch === ","){ row.push(field); field = ""; }
+      else if(ch === "\n"){ row.push(field); rows.push(row); row = []; field = ""; }
+      else { field += ch; }
+    }
+    if(field.length || row.length){ row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function loadSheet(){
+    if(!SHEET_CSV) return Promise.resolve(false);
+    return fetch(SHEET_CSV, {cache: "no-store"}).then(function(r){
+      if(!r.ok) throw new Error("sheet");
+      return r.text();
+    }).then(function(t){
+      var rows = parseCSV(t), out = [], i, c, name, price, cat, img;
+      if(rows.length < 2) throw new Error("empty");
+      for(i = 1; i < rows.length; i++){
+        c = rows[i];
+        name = (c[0] || "").trim();
+        price = parseFloat(String(c[1] || "").replace(/[^\d.]/g, ""));
+        cat = (c[2] || "").trim() || "منتجات";
+        img = (c[3] || "").trim();
+        if(!name || !isFinite(price)) continue;
+        out.push({id: "s" + out.length, name: name, price: price, cat: cat, img: "", imgUrl: img});
+      }
+      if(!out.length) throw new Error("empty");
+      PRODUCTS = out;
+      CATS = ["الكل"].concat(out.map(function(p){ return p.cat; }).filter(function(v, k, a){ return a.indexOf(v) === k; }));
+      if(CATS.indexOf(activeCat) === -1) activeCat = "الكل";
+      cart = {};
+      save("noor_cart", cart);
+      return true;
+    }).catch(function(){ return false; });
+  }
+
+  function thumbHTML(p){
+    if(p.imgUrl) return '<img src="' + p.imgUrl + '" alt="" loading="lazy">';
+    if(p.img && ICONS[p.img]) return ICONS[p.img];
+    var ch = (p.name || "؟").trim().charAt(0);
+    var pair = AV[(p.name || "").length % AV.length];
+    return '<div class="letter" style="background:' + pair[0] + ';color:' + pair[1] + '">' + ch + '</div>';
+  }
   function byId(id){
     for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
     return null;
@@ -380,13 +477,13 @@
       var card = document.createElement("article");
       card.className = "card";
       card.innerHTML =
-        '<div class="thumb">' + ICONS[p.img] + '</div>' +
+        '<div class="thumb">' + thumbHTML(p) + '</div>' +
         '<div class="card-body">' +
           '<p class="p-cat">' + p.cat + '</p>' +
           '<h3 class="p-name">' + p.name + '</h3>' +
           '<div class="price">' + money(p.price) + '</div>' +
           '<div class="card-actions">' +
-            '<a class="btn btn-wa" href="' + oneProductLink(p) + '" target="_blank" rel="noopener">اطلب</a>' +
+            '<button class="btn btn-wa" type="button" data-order="' + p.id + '">اطلب</button>' +
             '<button class="btn btn-add" type="button" data-add="' + p.id + '" data-in="' + (inCart(p.id)?1:0) + '" aria-label="ضيف ' + p.name + ' للسلة">' + (inCart(p.id) ? "✓" : "+") + '</button>' +
           '</div>' +
         '</div>';
@@ -400,8 +497,23 @@
   function waLink(text){
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
   }
-  function oneProductLink(p){
-    return waLink("أهلاً " + SHOP + "، عايز أطلب:\n" + p.name + "\nالسعر: " + money(p.price));
+  function oneProductMessage(p){
+    return "أهلاً " + SHOP + "، عايز أطلب:\n" + p.name + "\nالسعر: " + money(p.price);
+  }
+  function showPreview(text){
+    $("previewText").textContent = text;
+    $("preview").classList.add("on");
+    $("previewOverlay").classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function hidePreview(){
+    $("preview").classList.remove("on");
+    $("previewOverlay").classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  function sendOrder(text){
+    if(!DEMO && WA){ window.open(waLink(text), "_blank", "noopener"); return; }
+    showPreview(text);
   }
   function cartMessage(){
     var lines = ["طلب جديد من " + SHOP + ":"];
@@ -445,7 +557,7 @@
       var row = document.createElement("div");
       row.className = "line-item";
       row.innerHTML =
-        '<div class="li-thumb">' + ICONS[p.img] + '</div>' +
+        '<div class="li-thumb">' + thumbHTML(p) + '</div>' +
         '<div class="li-name">' + p.name + '<small>' + money(p.price) + ' × ' + q + ' = ' + money(p.price*q) + '</small></div>' +
         '<div class="qty">' +
           '<button type="button" data-dec="' + p.id + '" aria-label="قلل">−</button>' +
@@ -483,6 +595,12 @@
 
   /* ---------- events ---------- */
   grid.addEventListener("click", function(e){
+    var o = e.target.closest("[data-order]");
+    if(o){
+      var prod = byId(o.getAttribute("data-order"));
+      if(prod) sendOrder(oneProductMessage(prod));
+      return;
+    }
     var b = e.target.closest("[data-add]");
     if(!b) return;
     add(b.getAttribute("data-add"));
@@ -500,21 +618,31 @@
   $("openCart").addEventListener("click", openSheet);
   $("closeCart").addEventListener("click", closeSheet);
   overlay.addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSheet(); hidePreview(); } });
 
   $("custName").addEventListener("input", function(e){ cust.name = e.target.value.trim(); save("noor_cust", cust); });
   $("custAddr").addEventListener("input", function(e){ cust.addr = e.target.value.trim(); save("noor_cust", cust); });
 
   function goOrder(){
     if(totalItems() === 0){ openSheet(); return; }
-    window.open(cartMessage() && waLink(cartMessage()), "_blank", "noopener");
+    sendOrder(cartMessage());
   }
   $("quickOrder").addEventListener("click", goOrder);
   $("orderAll").addEventListener("click", function(){
     if(totalItems() === 0){ return; }
-    window.open(waLink(cartMessage()), "_blank", "noopener");
+    sendOrder(cartMessage());
   });
-  $("headWa").href = waLink("أهلاً " + SHOP + "، عندي استفسار عن المنتجات المتاحة.");
+  if(!DEMO && WA){
+    $("headWa").href = waLink("أهلاً " + SHOP + "، عندي استفسار عن المنتجات المتاحة.");
+  } else {
+    $("headWa").addEventListener("click", function(e){
+      e.preventDefault();
+      showPreview("أهلاً " + SHOP + "، عندي استفسار عن المنتجات المتاحة.");
+    });
+  }
+  $("previewOverlay").addEventListener("click", hidePreview);
+  $("closePreview").addEventListener("click", hidePreview);
+  $("closePreview2").addEventListener("click", hidePreview);
 
   /* ---------- init ---------- */
   $("custName").value = cust.name || "";
@@ -522,6 +650,20 @@
   renderChips();
   renderGrid();
   syncCart();
+  if(DEMO || !WA){
+    $("orderHint").textContent = "دي معاينة للرسالة اللي هتوصل لصاحب المحل على واتساب.";
+  }
+  if(SHEET_EDIT){
+    var sl = $("sheetLink");
+    sl.href = SHEET_EDIT;
+    $("sheetLine").hidden = false;
+  }
+  loadSheet().then(function(ok){
+    if(!ok) return;
+    renderChips();
+    renderGrid();
+    syncCart();
+  });
   /* ---------- PWA ---------- */
   if("serviceWorker" in navigator){
     window.addEventListener("load", function(){
