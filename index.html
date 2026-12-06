@@ -278,7 +278,7 @@
     </ol>
   </section>
 
-  <p class="sheetline" id="sheetLine" hidden><a id="sheetLink" href="#" target="_blank" rel="noopener">عدّل منتجاتك من Google Sheet</a></p>
+  <p class="sheetline" id="sheetLine" hidden><a id="sheetLink" href="#" target="_blank" rel="noopener">شيت المنتجات التجريبي (اعمل نسخة لمحلك)</a></p>
 
   <footer>
     بقالة النور · السويس، حي الأربعين · صفحة نموذج تجريبي للعرض، الاسم والمنتجات والأسعار وأرقام التواصل تجريبية.<br>
@@ -331,8 +331,8 @@
   var DEMO = true;                   // النموذج التجريبي: مفيش رقم واتساب حقيقي، الطلب بيتعرض معاينة بس
   var WA = "";                      // في نسخة العميل: رقمه بالصيغة الدولية (مثال 201234567890)
   var DELIVERY = 10;
-  var SHEET_CSV = "";                // رابط CSV منشور من Google Sheet (فاضي = المنتجات المكتوبة تحت)
-  var SHEET_EDIT = "";               // رابط الشيت نفسه (يفتح عند العميل ويقدر يعمل نسخة)
+  var SHEET_CSV = "https://docs.google.com/spreadsheets/d/1-j2XeAzqs6RZMI244K5CrMDTFKyx0-TECBwYTuGyxY0/gviz/tq?tqx=out:csv&gid=1728161520";                // رابط CSV منشور من Google Sheet (فاضي = المنتجات المكتوبة تحت)
+  var SHEET_EDIT = "https://docs.google.com/spreadsheets/d/1-j2XeAzqs6RZMI244K5CrMDTFKyx0-TECBwYTuGyxY0/edit";               // رابط الشيت نفسه (يفتح عند العميل ويقدر يعمل نسخة)
 
   var ICONS = {
     rice: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e7f3ee"/><path d="M34 30h52l6 12v56a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V42z" fill="#fff8e8" stroke="#d9c48f" stroke-width="2"/><path d="M28 42h64l-6-12H34z" fill="#f0d9a0" stroke="#d9c48f" stroke-width="2"/><rect x="40" y="56" width="40" height="26" rx="6" fill="#0f6b4f"/><path d="M48 66h24M48 74h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M44 24c0-6 6-6 6-12M60 24c0-6 6-6 6-12M76 24c0-6 6-6 6-12" stroke="#c9a648" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
@@ -431,12 +431,13 @@
     }).catch(function(){ return false; });
   }
 
+  function safeText(v){ return String(v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function thumbHTML(p){
-    if(p.imgUrl) return '<img src="' + p.imgUrl + '" alt="" loading="lazy">';
+    if(p.imgUrl && /^https:\/\//i.test(p.imgUrl)) return '<img src="' + safeText(p.imgUrl) + '" alt="" loading="lazy">';
     if(p.img && ICONS[p.img]) return ICONS[p.img];
     var ch = (p.name || "؟").trim().charAt(0);
     var pair = AV[(p.name || "").length % AV.length];
-    return '<div class="letter" style="background:' + pair[0] + ';color:' + pair[1] + '">' + ch + '</div>';
+    return '<div class="letter" style="background:' + pair[0] + ';color:' + pair[1] + '">' + safeText(ch) + '</div>';
   }
   function byId(id){
     for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
@@ -479,12 +480,12 @@
       card.innerHTML =
         '<div class="thumb">' + thumbHTML(p) + '</div>' +
         '<div class="card-body">' +
-          '<p class="p-cat">' + p.cat + '</p>' +
-          '<h3 class="p-name">' + p.name + '</h3>' +
+          '<p class="p-cat">' + safeText(p.cat) + '</p>' +
+          '<h3 class="p-name">' + safeText(p.name) + '</h3>' +
           '<div class="price">' + money(p.price) + '</div>' +
           '<div class="card-actions">' +
             '<button class="btn btn-wa" type="button" data-order="' + p.id + '">اطلب</button>' +
-            '<button class="btn btn-add" type="button" data-add="' + p.id + '" data-in="' + (inCart(p.id)?1:0) + '" aria-label="ضيف ' + p.name + ' للسلة">' + (inCart(p.id) ? "✓" : "+") + '</button>' +
+            '<button class="btn btn-add" type="button" data-add="' + p.id + '" data-in="' + (inCart(p.id)?1:0) + '" aria-label="ضيف ' + safeText(p.name) + ' للسلة">' + (inCart(p.id) ? "✓" : "+") + '</button>' +
           '</div>' +
         '</div>';
       grid.appendChild(card);
@@ -498,7 +499,7 @@
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
   }
   function oneProductMessage(p){
-    return "أهلاً " + SHOP + "، عايز أطلب:\n" + p.name + "\nالسعر: " + money(p.price);
+    return "أهلاً " + SHOP + "، عايز أطلب:\n" + safeText(p.name) + "\nالسعر: " + money(p.price);
   }
   function showPreview(text){
     $("previewText").textContent = text;
@@ -523,7 +524,7 @@
       if(!q) return;
       n += 1;
       t += p.price * q;
-      lines.push(n + ". " + p.name + " × " + q + " = " + money(p.price * q));
+      lines.push(n + ". " + safeText(p.name) + " × " + q + " = " + money(p.price * q));
     });
     if(n === 0) return "أهلاً " + SHOP + "، عايز أستفسر عن المتاح عندكم.";
     lines.push("");
@@ -558,7 +559,7 @@
       row.className = "line-item";
       row.innerHTML =
         '<div class="li-thumb">' + thumbHTML(p) + '</div>' +
-        '<div class="li-name">' + p.name + '<small>' + money(p.price) + ' × ' + q + ' = ' + money(p.price*q) + '</small></div>' +
+        '<div class="li-name">' + safeText(p.name) + '<small>' + money(p.price) + ' × ' + q + ' = ' + money(p.price*q) + '</small></div>' +
         '<div class="qty">' +
           '<button type="button" data-dec="' + p.id + '" aria-label="قلل">−</button>' +
           '<b>' + q + '</b>' +
